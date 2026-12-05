@@ -1,0 +1,9 @@
+{
+  "name": "todo-app",
+  "version": "1.0.0",
+  "description": "A to-do app in vanilla JavaScript with localStorage persistence and a tested store.",
+  "scripts": {
+    "test": "node tests/store.test.js"
+  },
+  "license": "MIT"
+}

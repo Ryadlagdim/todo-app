@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Focus - To-Do</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Focus</h1>
+    <form id="add-form">
+      <input id="new-todo" placeholder="What needs to be done?" autocomplete="off" maxlength="200">
+      <button type="submit">Add</button>
+    </form>
+    <div class="toolbar">
+      <div>
+        <button class="filter active" data-filter="all">All</button>
+        <button class="filter" data-filter="active">Active</button>
+        <button class="filter" data-filter="completed">Done</button>
+      </div>
+      <button id="clear-completed" class="ghost">Clear done</button>
+    </div>
+    <ul id="todo-list"></ul>
+    <p id="counts"></p>
+  </main>
+  <script src="src/todoStore.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
