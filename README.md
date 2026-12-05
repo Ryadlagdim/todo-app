@@ -2,6 +2,10 @@
 
 A to-do app in vanilla JavaScript. The data logic lives in a DOM-free `TodoStore` class, fully unit-tested in Node; the browser layer only renders and persists.
 
+## Screenshots
+
+![App](screenshots/app.png)
+
 ## Features
 
 - Add, complete, rename (double-click), delete
