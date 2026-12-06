@@ -1,5 +1,7 @@
 # Focus - To-Do App
 
+**Live demo:** [https://ryadlagdim.github.io/todo-app/](https://ryadlagdim.github.io/todo-app/)
+
 A to-do app in vanilla JavaScript. The data logic lives in a DOM-free `TodoStore` class, fully unit-tested in Node; the browser layer only renders and persists.
 
 ## Screenshots
