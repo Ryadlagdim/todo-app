@@ -8,6 +8,10 @@ A to-do app in vanilla JavaScript. The data logic lives in a DOM-free `TodoStore
 
 ![App](screenshots/app.png)
 
+Responsive from 375px phones to wide desktops:
+
+<img src="screenshots/mobile.png" alt="Mobile view" width="260">
+
 ## Features
 
 - Due dates with an overdue highlight, and High / Normal / Low priority badges
