@@ -30,3 +30,18 @@ li input[type=checkbox] { width:18px; height:18px; accent-color:var(--accent); }
 .delete:hover { color:var(--danger); }
 .edit { flex:1; padding:8px 10px; border-radius:8px; border:1px solid var(--accent); background:#12152a; color:var(--text); }
 #counts { color:var(--muted); font-size:13px; margin-top:14px; }
+
+#add-form { flex-wrap:wrap; }
+.opts { display:flex; gap:16px; width:100%; color:var(--muted); font-size:13px; }
+.opts select, .opts input, .searchbar input, .searchbar select {
+  background:#12152a; color:var(--text); border:1px solid #2a3050; border-radius:8px; padding:6px 8px; font:inherit;
+}
+.searchbar { display:flex; gap:10px; margin-top:14px; }
+.searchbar input { flex:1; }
+.meta { display:flex; gap:8px; align-items:center; font-size:12px; }
+.badge { padding:2px 8px; border-radius:999px; font-weight:700; text-transform:capitalize; background:#232a48; color:var(--muted); }
+.badge.high { background:#3a1f2a; color:var(--danger); }
+.badge.low { background:#1d2a2e; color:#7fb7c7; }
+.due { color:var(--muted); }
+.due.overdue { color:var(--danger); font-weight:700; }
+@media (max-width:480px) { li { flex-wrap:wrap; } .meta { order:5; width:100%; padding-left:30px; } }

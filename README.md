@@ -8,6 +8,9 @@ A to-do app in vanilla JavaScript. The data logic lives in a DOM-free `TodoStore
 
 ## Features
 
+- Due dates with an overdue highlight, and High / Normal / Low priority badges
+- Live search and sorting by due date or priority
+- Old saved lists still load (missing fields get defaults)
 - Add, complete, rename (double-click), delete
 - Filters: All / Active / Done, with live counts
 - Clear completed in one click

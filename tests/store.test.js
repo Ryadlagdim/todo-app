@@ -60,4 +60,36 @@ test("serialize round-trips through deserialize", () => {
   assert.ok(later.id > copy.list()[0].id, "id sequence survives reload");
 });
 
+test("priority and due date are stored and validated", () => {
+  const s = new TodoStore();
+  const t = s.add("pay rent", { priority: "high", due: "2026-01-05" });
+  assert.strictEqual(t.priority, "high");
+  assert.strictEqual(t.due, "2026-01-05");
+  assert.throws(() => s.add("x", { priority: "urgent" }), /priority/);
+  assert.throws(() => s.add("x", { due: "05/01/2026" }), /YYYY-MM-DD/);
+  assert.strictEqual(s.add("plain").priority, "normal");
+});
+
+test("search is case-insensitive and sorting works", () => {
+  const s = new TodoStore();
+  s.add("Buy Milk", { due: "2026-03-01", priority: "low" });
+  s.add("write report", { due: "2026-01-01", priority: "high" });
+  s.add("call mom");
+  assert.deepStrictEqual(s.list("all", { search: "MILK" }).map((i) => i.text), ["Buy Milk"]);
+  assert.strictEqual(s.list("all", { sort: "due" })[0].text, "write report");
+  assert.strictEqual(s.list("all", { sort: "due" })[2].text, "call mom");
+  assert.strictEqual(s.list("all", { sort: "priority" })[0].text, "write report");
+});
+
+test("overdue ignores done items and old stored data loads with defaults", () => {
+  const s = new TodoStore();
+  const a = s.add("late", { due: "2026-01-01" });
+  assert.ok(s.isOverdue(a, "2026-02-01"));
+  s.toggle(a.id);
+  assert.ok(!s.isOverdue(a, "2026-02-01"));
+  const old = TodoStore.deserialize('[{"id":1,"text":"legacy","done":false}]');
+  assert.strictEqual(old.list()[0].priority, "normal");
+  assert.strictEqual(old.list()[0].due, null);
+});
+
 console.log(`\n${passed} tests passed`);

@@ -12,6 +12,7 @@
   }
 
   let filter = "all";
+  const today = () => new Date().toLocaleDateString("en-CA");
   const el = {
     form: document.getElementById("add-form"),
     input: document.getElementById("new-todo"),
@@ -19,6 +20,10 @@
     counts: document.getElementById("counts"),
     clear: document.getElementById("clear-completed"),
     filters: document.querySelectorAll(".filter"),
+    due: document.getElementById("new-due"),
+    priority: document.getElementById("new-priority"),
+    search: document.getElementById("search"),
+    sort: document.getElementById("sort"),
   };
 
   function save() {
@@ -27,7 +32,7 @@
 
   function render() {
     el.list.innerHTML = "";
-    for (const item of store.list(filter)) {
+    for (const item of store.list(filter, { search: el.search.value, sort: el.sort.value })) {
       const li = document.createElement("li");
       li.className = item.done ? "done" : "";
 
@@ -42,13 +47,28 @@
       text.title = "Double-click to edit";
       text.addEventListener("dblclick", () => edit(li, item));
 
+      const meta = document.createElement("span");
+      meta.className = "meta";
+      const pr = document.createElement("span");
+      pr.className = "badge " + item.priority;
+      pr.textContent = item.priority;
+      meta.appendChild(pr);
+      if (item.due) {
+        const d = document.createElement("span");
+        d.className = "due" + (store.isOverdue(item, today()) ? " overdue" : "");
+        d.textContent = (store.isOverdue(item, today()) ? "Overdue " : "Due ") + item.due;
+        meta.appendChild(d);
+      }
+
       const del = document.createElement("button");
       del.textContent = "×";
       del.className = "delete";
+      del.setAttribute("aria-label", "Delete task");
       del.addEventListener("click", () => { store.remove(item.id); save(); render(); });
 
       li.appendChild(checkbox);
       li.appendChild(text);
+      li.appendChild(meta);
       li.appendChild(del);
       el.list.appendChild(li);
     }
@@ -78,7 +98,8 @@
   el.form.addEventListener("submit", (e) => {
     e.preventDefault();
     try {
-      store.add(el.input.value);
+      store.add(el.input.value, { due: el.due.value || null, priority: el.priority.value });
+      el.due.value = "";
       el.input.value = "";
       save();
       render();
@@ -89,6 +110,9 @@
 
   el.clear.addEventListener("click", () => { store.clearCompleted(); save(); render(); });
   el.filters.forEach((b) => b.addEventListener("click", () => { filter = b.dataset.filter; render(); }));
+
+  el.search.addEventListener("input", render);
+  el.sort.addEventListener("change", render);
 
   render();
 })();

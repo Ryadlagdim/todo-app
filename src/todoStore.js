@@ -5,17 +5,24 @@
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
 
+  const PRIORITIES = ["high", "normal", "low"];
+  const RANK = { high: 0, normal: 1, low: 2 };
+
   class TodoStore {
     constructor(items = []) {
-      this.items = items.map((i) => ({ ...i }));
+      this.items = items.map((i) => ({ priority: "normal", due: null, ...i }));
       this.nextId = this.items.reduce((max, i) => Math.max(max, i.id), 0) + 1;
     }
 
-    add(text) {
+    add(text, opts = {}) {
       const trimmed = String(text).trim();
       if (!trimmed) throw new Error("Todo text must not be empty");
       if (trimmed.length > 200) throw new Error("Todo text too long (200 max)");
-      const item = { id: this.nextId++, text: trimmed, done: false, createdAt: new Date().toISOString() };
+      const priority = opts.priority || "normal";
+      if (!PRIORITIES.includes(priority)) throw new Error("Invalid priority");
+      const due = opts.due || null;
+      if (due !== null && !/^\d{4}-\d{2}-\d{2}$/.test(due)) throw new Error("Due date must be YYYY-MM-DD");
+      const item = { id: this.nextId++, text: trimmed, done: false, priority, due, createdAt: new Date().toISOString() };
       this.items.push(item);
       return item;
     }
@@ -42,10 +49,32 @@
       this.items = this.items.filter((i) => !i.done);
     }
 
-    list(filter = "all") {
-      if (filter === "active") return this.items.filter((i) => !i.done);
-      if (filter === "completed") return this.items.filter((i) => i.done);
-      return [...this.items];
+    list(filter = "all", opts = {}) {
+      let out = [...this.items];
+      if (filter === "active") out = out.filter((i) => !i.done);
+      if (filter === "completed") out = out.filter((i) => i.done);
+      const q = (opts.search || "").trim().toLowerCase();
+      if (q) out = out.filter((i) => i.text.toLowerCase().includes(q));
+      if (opts.sort === "due") {
+        out.sort((a, b) => (a.due || "9999") .localeCompare(b.due || "9999") || a.id - b.id);
+      } else if (opts.sort === "priority") {
+        out.sort((a, b) => RANK[a.priority] - RANK[b.priority] || a.id - b.id);
+      }
+      return out;
+    }
+
+    isOverdue(item, today) {
+      return !item.done && !!item.due && item.due < today;
+    }
+
+    setDue(id, due) {
+      if (due !== null && !/^\d{4}-\d{2}-\d{2}$/.test(due)) throw new Error("Due date must be YYYY-MM-DD");
+      this._find(id).due = due;
+    }
+
+    setPriority(id, priority) {
+      if (!PRIORITIES.includes(priority)) throw new Error("Invalid priority");
+      this._find(id).priority = priority;
     }
 
     counts() {

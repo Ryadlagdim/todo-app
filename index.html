@@ -11,9 +11,19 @@
   <main class="card">
     <h1>Focus</h1>
     <form id="add-form">
-      <input id="new-todo" placeholder="What needs to be done?" autocomplete="off" maxlength="200">
+      <input id="new-todo" placeholder="What needs to be done?" autocomplete="off" maxlength="200" aria-label="New task">
       <button type="submit">Add</button>
+      <div class="opts">
+        <label>Due <input id="new-due" type="date"></label>
+        <label>Priority
+          <select id="new-priority"><option value="high">High</option><option value="normal" selected>Normal</option><option value="low">Low</option></select>
+        </label>
+      </div>
     </form>
+    <div class="searchbar">
+      <input id="search" type="search" placeholder="Search tasks" aria-label="Search tasks">
+      <select id="sort" aria-label="Sort"><option value="">Newest last</option><option value="due">Sort by due date</option><option value="priority">Sort by priority</option></select>
+    </div>
     <div class="toolbar">
       <div>
         <button class="filter active" data-filter="all">All</button>
